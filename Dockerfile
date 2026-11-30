@@ -5,6 +5,7 @@
 # web client. s6-overlay runs all three.
 ARG RUST_IMAGE=rust:1.100.0-alpine3.24@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33
 ARG API_IMAGE=lejianwen/rustdesk-api:v2.7@sha256:ed35016339d3bcadf15c7bb3ae8490af1e3950c33f58fd2261ae009b94f5de45
+ARG GO_IMAGE=golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
 
 FROM ${RUST_IMAGE} AS server
 # The patches in patches/ are made against this commit.
@@ -26,6 +27,50 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cargo build --release --bin hbbs --bin hbbr --bin rustdesk-utils \
     && mkdir -p /out \
     && cp target/release/hbbs target/release/hbbr target/release/rustdesk-utils /out/
+
+# rustdesk-api has had no release since v2.7, whose apimain was built with Go
+# 1.23 and modules with known holes. It is built again here from the same
+# commit with current Go and the modules below raised, and replaces the one in
+# the image. SQLite needs cgo, so this stage runs on the target platform.
+FROM ${GO_IMAGE} AS api
+ARG CONSOLE_REPO=https://github.com/lejianwen/rustdesk-api.git
+ARG CONSOLE_COMMIT=222792419f8b55c17b36bf5f423ec5ed7a53e2c4
+# renovate: datasource=go depName=github.com/jackc/pgx/v5
+ARG PGX_VERSION=v5.13.0
+# renovate: datasource=go depName=github.com/go-jose/go-jose/v4
+ARG JOSE_VERSION=v4.1.9
+# renovate: datasource=go depName=github.com/golang-jwt/jwt/v5
+ARG JWT_VERSION=v5.4.0
+# renovate: datasource=go depName=github.com/sirupsen/logrus
+ARG LOGRUS_VERSION=v1.10.2
+# renovate: datasource=go depName=golang.org/x/crypto
+ARG XCRYPTO_VERSION=v0.59.0
+# renovate: datasource=go depName=golang.org/x/net
+ARG XNET_VERSION=v0.63.0
+# renovate: datasource=go depName=golang.org/x/text
+ARG XTEXT_VERSION=v0.44.0
+# renovate: datasource=go depName=golang.org/x/image
+ARG XIMAGE_VERSION=v0.48.0
+# renovate: datasource=go depName=golang.org/x/oauth2
+ARG XOAUTH2_VERSION=v0.38.0
+# hadolint ignore=DL3018
+RUN apk add --no-cache git gcc musl-dev
+WORKDIR /src
+RUN git init -q . \
+    && git remote add origin "${CONSOLE_REPO}" \
+    && git fetch -q --depth 1 origin "${CONSOLE_COMMIT}" \
+    && git checkout -q FETCH_HEAD \
+    && go get "github.com/jackc/pgx/v5@${PGX_VERSION}" \
+       "github.com/go-jose/go-jose/v4@${JOSE_VERSION}" \
+       "github.com/golang-jwt/jwt/v5@${JWT_VERSION}" \
+       "github.com/sirupsen/logrus@${LOGRUS_VERSION}" \
+       "golang.org/x/crypto@${XCRYPTO_VERSION}" \
+       "golang.org/x/net@${XNET_VERSION}" \
+       "golang.org/x/text@${XTEXT_VERSION}" \
+       "golang.org/x/image@${XIMAGE_VERSION}" \
+       "golang.org/x/oauth2@${XOAUTH2_VERSION}" \
+    && go mod tidy \
+    && CGO_ENABLED=1 CGO_LDFLAGS=-static go build -trimpath -ldflags '-s -w' -o /out/apimain ./cmd/apimain.go
 
 FROM ${API_IMAGE}
 # renovate: datasource=github-releases depName=just-containers/s6-overlay versioning=loose
@@ -66,6 +111,7 @@ RUN grep -q '<script src="/webclient-config/index.js"></script>' /app/resources/
     && sed -i 's#<script src="/webclient-config/index.js"></script>#&\n    <script src="server.js"></script>#' /app/resources/web/index.html
 
 COPY --from=server /out/ /usr/bin/
+COPY --from=api /out/apimain /app/apimain
 COPY rootfs/ /
 COPY .github/assets/banner-raw.txt /usr/local/share/banner-raw.txt
 RUN tr -d '\r' < /usr/local/share/banner-raw.txt > /usr/local/share/banner.txt \
