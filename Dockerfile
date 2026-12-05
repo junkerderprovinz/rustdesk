@@ -44,7 +44,7 @@ ARG JWT_VERSION=v5.4.0
 # renovate: datasource=go depName=github.com/sirupsen/logrus
 ARG LOGRUS_VERSION=v1.10.2
 # renovate: datasource=go depName=golang.org/x/crypto
-ARG XCRYPTO_VERSION=v0.59.0
+ARG XCRYPTO_VERSION=v0.60.0
 # renovate: datasource=go depName=golang.org/x/net
 ARG XNET_VERSION=v0.63.0
 # renovate: datasource=go depName=golang.org/x/text
