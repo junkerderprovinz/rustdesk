@@ -92,6 +92,14 @@ LABEL org.opencontainers.image.source="https://github.com/junkerderprovinz/rustd
 LABEL org.opencontainers.image.description="Self-hosted RustDesk server with web console, address book and web client"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 
+LABEL homepage.group="Network" \
+      homepage.name="RustDesk" \
+      homepage.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustdesk/icon.png?v=2" \
+      homepage.description="Remote desktop server with a web console" \
+      glance.name="RustDesk" \
+      glance.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustdesk/icon.png?v=2" \
+      glance.description="Remote desktop server with a web console"
+
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) s6arch=x86_64 ;; \
