@@ -25,6 +25,16 @@
         "ghcr.io/junkerderprovinz/rustdesk"
       ],
       "enabled": false
+    },
+    {
+      "description": "The golang.org/x modules depend on each other and move as a set, so one PR raises them together",
+      "matchDatasources": [
+        "go"
+      ],
+      "matchPackageNames": [
+        "golang.org/x/**"
+      ],
+      "groupName": "golang.org/x"
     }
   ]
 }
