@@ -50,7 +50,7 @@ ARG XNET_VERSION=v0.64.0
 # renovate: datasource=go depName=golang.org/x/text
 ARG XTEXT_VERSION=v0.44.0
 # renovate: datasource=go depName=golang.org/x/image
-ARG XIMAGE_VERSION=v0.48.0
+ARG XIMAGE_VERSION=v0.49.0
 # renovate: datasource=go depName=golang.org/x/oauth2
 ARG XOAUTH2_VERSION=v0.38.0
 # hadolint ignore=DL3018
