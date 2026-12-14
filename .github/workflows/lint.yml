@@ -28,8 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run shellcheck
         run: |
-          sudo apt-get update
-          sudo apt-get install -y shellcheck
+          shellcheck --version | head -n 2
           # The *.sh helpers and the extensionless s6 scripts; the with-contenv
           # ones carry a "shellcheck shell=sh" directive.
           SCRIPTS=$(find rootfs -type f \( -name '*.sh' -o -name 'run' -o -name 'up.real' \))
