@@ -53,6 +53,10 @@ ARG XTEXT_VERSION=v0.45.0
 ARG XIMAGE_VERSION=v0.49.0
 # renovate: datasource=go depName=golang.org/x/oauth2
 ARG XOAUTH2_VERSION=v0.38.0
+# renovate: datasource=go depName=github.com/gin-gonic/gin
+ARG GIN_VERSION=v1.9.1
+# renovate: datasource=go depName=github.com/Azure/go-ntlmssp
+ARG NTLMSSP_VERSION=v0.1.1
 # hadolint ignore=DL3018
 RUN apk add --no-cache git gcc musl-dev
 WORKDIR /src
@@ -69,6 +73,8 @@ RUN git init -q . \
        "golang.org/x/text@${XTEXT_VERSION}" \
        "golang.org/x/image@${XIMAGE_VERSION}" \
        "golang.org/x/oauth2@${XOAUTH2_VERSION}" \
+       "github.com/gin-gonic/gin@${GIN_VERSION}" \
+       "github.com/Azure/go-ntlmssp@${NTLMSSP_VERSION}" \
     && go mod tidy \
     && CGO_ENABLED=1 CGO_LDFLAGS=-static go build -trimpath -ldflags '-s -w' -o /out/apimain ./cmd/apimain.go
 
