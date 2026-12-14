@@ -1,0 +1,124 @@
+{
+  "repo": "junkerderprovinz/rustdesk",
+  "alt": "This RustDesk server image next to ich777's all-in-one image, the official server and RustDesk Server Pro: web console, accounts with a shared address book, web client and changing a device's ID.",
+  "note": "",
+  "legend": {
+    "yes": "yes",
+    "partly": "partly",
+    "no": "no",
+    "unknown": "undocumented"
+  },
+  "programs": [
+    {
+      "name": "This image",
+      "self": true
+    },
+    {
+      "name": "ich777 AIO"
+    },
+    {
+      "name": "Official server"
+    },
+    {
+      "name": "RustDesk Server Pro"
+    }
+  ],
+  "rows": [
+    {
+      "label": "ID server and relay",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "label": "Web console",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "label": "Accounts and shared address book",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "label": "Web client",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "label": "Change a device's ID",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "label": "Multi-arch",
+      "values": [
+        {
+          "text": "amd64 + arm64"
+        },
+        {
+          "text": "amd64"
+        },
+        {
+          "text": "amd64 + arm64 + armv7"
+        },
+        {
+          "text": "amd64 + arm64 + armv7"
+        }
+      ]
+    },
+    {
+      "label": "Licence",
+      "values": [
+        {
+          "text": "AGPL-3.0"
+        },
+        {
+          "text": "AGPL-3.0"
+        },
+        {
+          "text": "AGPL-3.0"
+        },
+        {
+          "text": "proprietary"
+        }
+      ]
+    },
+    {
+      "label": "Price",
+      "values": [
+        {
+          "text": "free"
+        },
+        {
+          "text": "free"
+        },
+        {
+          "text": "free"
+        },
+        {
+          "text": "paid subscription"
+        }
+      ]
+    }
+  ]
+}

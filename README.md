@@ -133,6 +133,14 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="5-how-it-compares" href="#5-how-it-compares"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/5-how-it-compares-dark.svg"><img src=".github/assets/sections/5-how-it-compares.svg" alt="5. How it compares" width="100%"></picture></a></p>
 
+<!-- comparison-table: written by .github/assets/gen-comparison-table.mjs -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/comparison/comparison-dark.svg"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/comparison/comparison.svg" alt="This RustDesk server image next to ich777's all-in-one image, the official server and RustDesk Server Pro: web console, accounts with a shared address book, web client and changing a device's ID." width="100%"></picture></p>
+
+
+
+<details>
+<summary>The table as text</summary>
+
 | | **This image** | ich777 AIO | Official server | RustDesk Server Pro |
 |---|:---:|:---:|:---:|:---:|
 | ID server and relay | ✅ | ✅ | ✅ | ✅ |
@@ -143,6 +151,11 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 | Multi-arch | amd64 + arm64 | amd64 | amd64 + arm64 + armv7 | amd64 + arm64 + armv7 |
 | Licence | AGPL-3.0 | AGPL-3.0 | AGPL-3.0 | proprietary |
 | Price | free | free | free | paid subscription |
+
+✅ yes · ⚠️ partly · ❌ no · ❓ undocumented.
+
+</details>
+<!-- /comparison-table -->
 
 The official server is `rustdesk/rustdesk-server`; ich777's all-in-one image is the one in Unraid's Community Applications.
 
