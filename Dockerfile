@@ -44,13 +44,13 @@ ARG JWT_VERSION=v5.4.0
 # renovate: datasource=go depName=github.com/sirupsen/logrus
 ARG LOGRUS_VERSION=v1.10.2
 # renovate: datasource=go depName=golang.org/x/crypto
-ARG XCRYPTO_VERSION=v0.60.0
+ARG XCRYPTO_VERSION=v0.61.0
 # renovate: datasource=go depName=golang.org/x/net
-ARG XNET_VERSION=v0.64.0
+ARG XNET_VERSION=v0.65.0
 # renovate: datasource=go depName=golang.org/x/text
-ARG XTEXT_VERSION=v0.44.0
+ARG XTEXT_VERSION=v0.45.0
 # renovate: datasource=go depName=golang.org/x/image
-ARG XIMAGE_VERSION=v0.48.0
+ARG XIMAGE_VERSION=v0.49.0
 # renovate: datasource=go depName=golang.org/x/oauth2
 ARG XOAUTH2_VERSION=v0.38.0
 # hadolint ignore=DL3018
