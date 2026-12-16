@@ -54,7 +54,7 @@ ARG XIMAGE_VERSION=v0.49.0
 # renovate: datasource=go depName=golang.org/x/oauth2
 ARG XOAUTH2_VERSION=v0.38.0
 # renovate: datasource=go depName=github.com/gin-gonic/gin
-ARG GIN_VERSION=v1.9.1
+ARG GIN_VERSION=v1.12.0
 # renovate: datasource=go depName=github.com/Azure/go-ntlmssp
 ARG NTLMSSP_VERSION=v0.1.1
 # hadolint ignore=DL3018
