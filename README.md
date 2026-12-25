@@ -107,15 +107,19 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="3-what-it-looks-like" href="#3-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-looks-like-dark.svg"><img src=".github/assets/sections/3-what-it-looks-like.svg" alt="3. What it looks like" width="100%"></picture></a></p>
 
-<p align="center">
-  <img src=".github/assets/screenshots/rustdesk-1.png" alt="The devices page of the web console in a browser window at nas.local:21114, listing five devices" width="90%">
-  <br><em>Every device that registered with your server, with its system, when it was last online and one click to connect.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1-light.png" alt="The device list of the RustDesk web console with the system and the last time online of each device" width="100%"></picture></p>
 
-<p align="center">
-  <img src=".github/assets/screenshots/rustdesk-2.png" alt="The address book page of the web console, with four devices in My Address Book" width="90%">
-  <br><em>The address book a user sees in every RustDesk client they log in to.</em>
-</p>
+### Every device, one console
+
+The web console lists the devices that use your server and shows which are online. One click starts a connection.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2-light.png" alt="The address book page of the RustDesk web console with Windows, Linux, macOS and Android devices" width="100%"></picture></p>
+
+### Log in, find them all
+
+Keep your devices in an address book on your own server. Log in with any RustDesk client and it is right there.
 
 <br>
 
