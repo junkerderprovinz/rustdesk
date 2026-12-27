@@ -107,19 +107,17 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="3-what-it-looks-like" href="#3-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-looks-like-dark.svg"><img src=".github/assets/sections/3-what-it-looks-like.svg" alt="3. What it looks like" width="100%"></picture></a></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1-light.png" alt="The device list of the RustDesk web console with the system and the last time online of each device" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-1-light.png" alt="The device list of the RustDesk web console with the system and the last time online of each device" width="100%"></picture><br>
+  The web console lists the devices that use your server and shows which are online.
+</p>
 
-### Every device, one console
+<br><br>
 
-The web console lists the devices that use your server and shows which are online. One click starts a connection.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2-light.png" alt="The address book page of the RustDesk web console with Windows, Linux, macOS and Android devices" width="100%"></picture></p>
-
-### Log in, find them all
-
-Keep your devices in an address book on your own server. Log in with any RustDesk client and it is right there.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/rustdesk/main/.github/assets/screenshots/rustdesk-2-light.png" alt="The address book page of the RustDesk web console with Windows, Linux, macOS and Android devices" width="100%"></picture><br>
+  Keep your devices in an address book on your own server.
+</p>
 
 <br>
 
