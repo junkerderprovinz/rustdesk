@@ -150,7 +150,7 @@ jobs:
               # Read the log first: grep -q stops at the first match, and with
               # pipefail the SIGPIPE it leaves docker logs with fails the check.
               log=$(docker logs "$name" 2>&1)
-              grep -q 'RustDesk for Unraid' <<< "$log" \
+              grep -q 'RustDesk · server' <<< "$log" \
                 || { echo "❌ init banner missing from the log"; echo "$log"; exit 1; }
               echo "✅ console, web client, hbbs and hbbr up after ${SECONDS}s"
               docker rm -f "$name" >/dev/null
@@ -385,5 +385,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
-          short-description: "Self-hosted RustDesk server for Unraid with web console, shared address book and web client."
+          short-description: "Self-hosted RustDesk server with web console, accounts, address book and a web client."
           enable-url-completion: true

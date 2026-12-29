@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-# RustDesk server for Unraid: hbbs (ID and rendezvous) and hbbr (relay) built from
+# RustDesk server: hbbs (ID and rendezvous) and hbbr (relay) built from
 # lejianwen's fork with the patches in patches/, on top of lejianwen's rustdesk-api
 # image, which brings the web console, user login, the shared address book and the
 # web client. s6-overlay runs all three.

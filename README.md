@@ -17,7 +17,7 @@
 <br>
 
 <p align="center">
-Your own <b>RustDesk</b> server for Unraid, in one container. The ID server and the
+Your own <b>RustDesk</b> server in one container. The ID server and the
 relay come with a web console, user accounts, an address book that follows you to
 every client and a web client in the browser. Devices can also change their ID,
 which the stock open-source server refuses. The buttons under the first row lead

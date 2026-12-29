@@ -32,5 +32,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/rustdesk
-          short-description: "Self-hosted RustDesk server for Unraid with web console, accounts, a shared address book, a web client and client ID changes"
+          short-description: "Self-hosted RustDesk server with web console, accounts, address book and a web client."
           enable-url-completion: true
