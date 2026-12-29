@@ -36,7 +36,7 @@ FROM ${GO_IMAGE} AS api
 ARG CONSOLE_REPO=https://github.com/lejianwen/rustdesk-api.git
 ARG CONSOLE_COMMIT=222792419f8b55c17b36bf5f423ec5ed7a53e2c4
 # renovate: datasource=go depName=github.com/jackc/pgx/v5
-ARG PGX_VERSION=v5.13.0
+ARG PGX_VERSION=v5.14.0
 # renovate: datasource=go depName=github.com/go-jose/go-jose/v4
 ARG JOSE_VERSION=v4.1.9
 # renovate: datasource=go depName=github.com/golang-jwt/jwt/v5
